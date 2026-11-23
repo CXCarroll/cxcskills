@@ -100,7 +100,7 @@ Off the main flow entirely.
 
 Thirteen skills from `skills/cxc/`, each slotting into the map above.
 
-**A new app's stack.** Before anything else in a new SvelteKit app: **`/setup-stack`** → **`/setup-matt-pocock-skills`** → **`/grill-with-docs`**. `/setup-stack` asks "Shall I template a SvelteKit project?", runs or prints `sv create`, picks settled versions (stable, a week old) and checks them for conflicts, wires Oxlint, svelte-check, lefthook, CI and a Claude Code git guardrail, offers Effect (default no), and proves each gate fails on a planted violation. It also brings an existing SvelteKit app up to the stack, and its version audit is the way to upgrade later.
+**A new app's stack.** Before anything else in a new SvelteKit app: **`/setup-stack`** → **`/setup-matt-pocock-skills`** → **`/grill-with-docs`**. `/setup-stack` asks "Shall I template a SvelteKit project?", runs or prints `sv create`, picks settled versions (stable, a week old) and checks them for conflicts, wires Oxlint (with complexity, nesting, parameter and length limits), svelte-check, Knip, lefthook, CI and a Claude Code git guardrail, offers Effect (default no), and proves each gate fails on a planted violation. It also brings an existing SvelteKit app up to the stack, and its version audit is the way to upgrade later.
 
 **Greenfield with designed screens.** For a new app, or a feature with new screens, a design detour sits between the spec and the tickets: **`/grill-with-docs`** → **`/to-spec`** → `/clear` → **`/to-views`** → the boards in Claude Design → **`/adopt-design`** → **`/to-tickets`** → **`/implement`**. The boards then guide every UI ticket, unlike **`/prototype`**, whose code is thrown away once it answers its question.
 

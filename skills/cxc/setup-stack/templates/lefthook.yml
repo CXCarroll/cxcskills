@@ -9,6 +9,25 @@ pre-commit:
     - name: oxlint
       glob: '*.{js,ts,svelte}'
       run: bunx oxlint --deny-warnings {staged_files}
+    # Agents leave scratch notes behind, and the next agent reads them as fact. Markdown lives in
+    # docs/, in the issue tracker's .scratch/, in .claude/, or in one of these root files.
+    - name: stray markdown
+      glob: '*.md'
+      exclude:
+        - README.md
+        - CLAUDE.md
+        - AGENTS.md
+        - CONTEXT.md
+        - GLOSSARY.md
+        - CODING_STANDARDS.md
+        - CONTRIBUTING.md
+        - CHANGELOG.md
+        - 'docs/**'
+        - '.scratch/**'
+        - '.claude/**'
+      run: >-
+        echo "Refused: {staged_files}. Keep a document in docs/; leave scratch notes out of the repo.
+        To allow a new root file, add it to the stray markdown exclude list in lefthook.yml." && exit 1
 
 # Local stand-in for branch protection: main only changes by merging a pull request.
 # A script job, because run jobs are skipped when the push has no changed files.

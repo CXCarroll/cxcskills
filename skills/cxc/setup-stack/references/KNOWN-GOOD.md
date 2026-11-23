@@ -23,6 +23,7 @@ Proven 2026-11-18, with Bun 1.4.4, Node 22.23 and `sv` 1.3.0 (1.5.0 also passed)
 | oxlint | 1.93.0 |
 | oxlint-tsgolint | 7.0.2006 |
 | lefthook | 2.2.2 |
+| knip | 6.45.1 |
 | drizzle-orm | 0.45.4 |
 | drizzle-kit | 0.31.11 |
 | postgres | 4.1.0 |

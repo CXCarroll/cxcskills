@@ -60,7 +60,7 @@ This links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skil
 
 ### Set up each project
 
-For a new SvelteKit app, run `/setup-stack` first (`/cxcskills:setup-stack` with the plugin). It offers to scaffold the app with `sv create`, picks settled versions of each package and checks them for conflicts, wires in Oxlint, svelte-check, lefthook, CI and a Claude Code git guardrail, and proves each gate fails on a planted violation. It also brings an existing SvelteKit app up to the same standard.
+For a new SvelteKit app, run `/setup-stack` first (`/cxcskills:setup-stack` with the plugin). It offers to scaffold the app with `sv create`, picks settled versions of each package and checks them for conflicts, wires in Oxlint with complexity and size limits, svelte-check, Knip for dead code, lefthook, CI and a Claude Code git guardrail, and proves each gate fails on a planted violation. It also brings an existing SvelteKit app up to the same standard.
 
 Install Chrome's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) beside cxcskills: `claude plugin install modern-web-guidance@claude-plugins-official`. It keeps agents on built-in browser features instead of hand-rolled code and extra libraries. `/setup-stack` writes the browser support policy it reads, and `/code-review` uses it for `.svelte`, `.css` and `.html` changes.
 

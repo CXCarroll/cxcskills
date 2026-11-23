@@ -67,8 +67,9 @@ Copy each template from [templates/](templates/) unless the app already has the 
 
 | Template | Goes to | Notes |
 | --- | --- | --- |
-| `oxlintrc.json`, `oxlintrc.type-aware.json` | `.oxlintrc.json`, `.oxlintrc.type-aware.json` | Lints `.ts`, `.js` and the `<script>` of `.svelte` files. Templates are svelte-check's job. |
-| `lefthook.yml`, `lefthook/pre-push/block-push-to-main.sh` | `lefthook.yml`, `.lefthook/pre-push/` | Run `git init` first if there is no repo. |
+| `oxlintrc.json`, `oxlintrc.type-aware.json` | `.oxlintrc.json`, `.oxlintrc.type-aware.json` | Lints `.ts`, `.js` and the `<script>` of `.svelte` files. Templates are svelte-check's job. Carries the size limits below. |
+| `knip.ts` | `knip.ts` | Dead code: unused files, exports and dependencies. Drop the three `src/lib/server/db/` and `drizzle.config.ts` entries when the app has no database. |
+| `lefthook.yml`, `lefthook/pre-push/block-push-to-main.sh` | `lefthook.yml`, `.lefthook/pre-push/` | Run `git init` first if there is no repo. Also refuses new markdown outside `docs/`, `.scratch/`, `.claude/` and a short list of root files. |
 | `claude/hooks/block-dangerous-git.sh` | `.claude/hooks/`, executable | Needs `jq`. Refuses force pushes, pushes to `main`, and commands that destroy work. |
 | `claude/settings.json` | `.claude/settings.json` in the app | Merge the hook entry into the app's file. Never touch the user's own `~/.claude` settings. |
 | `github/workflows/ci.yml` | `.github/workflows/ci.yml` | Add jobs for each gate the app gains later (integration tests, e2e). |
@@ -82,9 +83,11 @@ Then:
   - `"lint:types": "oxlint -c .oxlintrc.type-aware.json --type-aware --deny-warnings"`
   - `"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"`
   - `"test:unit": "vitest --run"`, `"test:unit:watch": "vitest"`
-  - `"check:all": "bun run format:check && bun run lint && bun run lint:types && bun run check"`
+  - `"knip": "knip"`
+  - `"check:all": "bun run format:check && bun run lint && bun run lint:types && bun run check && bun run knip"`
 
   `sv` points `lint` at Prettier; it now runs Oxlint and `format:check` runs Prettier. Replace `npm run` with `bun run` in `package.json` and `playwright.config.ts`. Run `bun run prepare` to install the hooks.
+- **Size limits.** The Oxlint config holds every function to complexity 10 (the "modified" count, so an exhaustive `switch` counts once), nesting depth 3, three parameters (pass an object beyond that) and 60 lines, with tests exempt from the line limit. Agents left alone let code erode a little with every change; these turn the erosion into a failing commit while the change is small. In an existing app, run `bun run lint` first: when it flags more than a handful of functions, add an override that turns the four rules off for exactly the files it flags, and tell the user. New files are held to the limits, and the list only shrinks as files are fixed.
 - **Strict TypeScript.** Add `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride` and `noFallthroughCasesInSwitch` to `compilerOptions` in `tsconfig.json`.
 - **Environment.** SvelteKit 3 declares variables in `src/env.ts` with `defineEnvVars` and validates them, with any Standard Schema validator, at build and at startup. Code imports them from `$app/env/private` or `$app/env/public`; the Oxlint config bans `$env/*` and `process.env` with a message that says so. Keep `.env.example` listing every declared variable with a placeholder, because CI's build copies it to `.env`.
 - **Guardrails.** Call the Skill tool with "lint-guardrails" and follow its Oxlint path to add the starter Svelte bans.
@@ -92,7 +95,7 @@ Then:
 - **Browser support.** Those notes carry a `**Browser Support:**` line, the policy Chrome's Modern Web Guidance reads to decide when a newer feature needs a fallback. The default is "Baseline widely available", which matches Vite's default build target. Ask whether the app's users need anything older (locked-down corporate browsers, an embedded webview), and write their answer into the line.
 - **Modern Web Guidance.** If the user hasn't installed it, suggest Chrome's skill plugin, which steers agents to built-in platform features (`<dialog>`, popovers, anchor positioning) instead of hand-rolled code and extra libraries: `claude plugin install modern-web-guidance@claude-plugins-official`. Its searches run `npx -y modern-web-guidance@latest`, so they fetch the newest release on every call: the one place the stack doesn't use settled versions. In an existing app, offer its `legacy-scan` audit once setup is done.
 
-Run `bunx prettier --write .`, then `bun run check:all`. When a gate fails on a file `sv` generated, fix the file; never loosen a rule to get green. (Example: `vitest-browser-svelte` 3 made `render` async, and the type-aware pass flags `sv`'s example test until it is awaited.) If a rule looks wrong for this app, ask the user.
+Run `bunx prettier --write .`, then `bun run check:all`. When a gate fails on a file `sv` generated, fix the file; never loosen a rule to get green. Examples: `vitest-browser-svelte` 3 made `render` async, and the type-aware pass flags `sv`'s example test until it is awaited; Knip flags `sv`'s empty `src/lib/index.ts`, so delete it and the bare `"#lib"` entry in `package.json`'s `imports` (keep `"#lib/*"`). If a rule looks wrong for this app, ask the user.
 
 ## 4. Effect (optional, default no)
 
@@ -112,7 +115,7 @@ ${CLAUDE_SKILL_DIR}/scripts/prove-gates.sh
 
 The build needs every variable in `src/env.ts`; use `.env` (copied from `.env.example` if missing). The test run needs Playwright's Chromium (`bunx playwright install chromium`).
 
-`prove-gates.sh` runs each gate on the clean tree, then plants one violation for it under `src/lib/__gate_probe__/` and expects a failure: Prettier, Oxlint on `.ts` and on a `.svelte` script, the type-aware pass, svelte-check errors and warnings, Vitest, the `$effect` guardrail, the pre-commit hook, the pre-push hook on `main`, and the Claude git hook (which must still allow a feature branch). Probes are removed on exit. Run it with nothing staged: the pre-commit probe refuses to run beside the user's staged changes, since the hook would reformat them. Every row must read `ok`; show the user the table.
+`prove-gates.sh` runs each gate on the clean tree, then plants one violation for it under `src/lib/__gate_probe__/` and expects a failure: Prettier, Oxlint on `.ts` and on a `.svelte` script, each size limit, the type-aware pass, svelte-check errors and warnings, Vitest, Knip on an orphan file, the `$effect` guardrail, the pre-commit hook, the stray-markdown hook, the pre-push hook on `main`, and the Claude git hook (which must still allow a feature branch). A size-limit probe counts only when the failure names its rule. Probes are removed on exit. Run it with nothing staged: the pre-commit probe refuses to run beside the user's staged changes, since the hook would reformat them. Every row must read `ok`; show the user the table.
 
 When a gate fails on the clean tree after a version change, step that package back one settled version, rerun, and note why in step 6.
 

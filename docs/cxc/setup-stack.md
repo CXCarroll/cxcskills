@@ -16,6 +16,10 @@ You invoke this by typing `/setup-stack`, and the agent won't reach for it on it
 
 For a single new lint ban in an app that is already set up, use [lint-guardrails](./lint-guardrails.md) instead.
 
+## Limits that stop the slide
+
+Research on agents extending their own code (SlopCodeBench) found that quality guidance gives a cleaner start but doesn't slow the decay that follows; each change leaves the code a little more tangled and bloated. So the skill makes erosion fail a commit instead of relying on instructions. Oxlint holds functions to complexity 10, nesting depth 3, three parameters and 60 lines. Knip fails the build on unused files, exports and dependencies, since agents rarely delete anything. A pre-commit hook refuses stray markdown, because an agent's leftover notes read as fact to the next agent. In an existing app, files that already break a limit go on an exemption list that only shrinks.
+
 ## Settled versions
 
 The skill installs **settled** versions: stable releases on npm's `latest` tag that have been out at least a week, because brand-new releases are where most regressions and supply-chain attacks surface. A script checks the whole set for peer and engine conflicts and suggests fixes that stay within a major version. Peer metadata can't settle everything, since older releases often declare looser ranges than they honour, so the proof at the end is what decides.
@@ -43,6 +47,7 @@ It appends a short stack section to the app's `CLAUDE.md` and merges its hook in
 
 - The final table reads `ok` on every row, and you saw it.
 - A commit with a lint error is refused locally, and a push to `main` is refused by both git and Claude Code.
+- When a function grows past a limit, the agent splits it in the same change, and dead code leaves with the change that orphaned it.
 - `docs/STACK.md` says which packages were held back and why, so the next upgrade starts from reasons rather than guesses.
 
 ## Where it fits

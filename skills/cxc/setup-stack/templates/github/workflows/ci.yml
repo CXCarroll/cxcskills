@@ -28,6 +28,8 @@ jobs:
         run: bun run lint:types
       - name: svelte-check
         run: bun run check
+      - name: Knip
+        run: bun run knip
       - name: Dependency audit
         run: bun audit --prod --audit-level high
 

@@ -8,5 +8,12 @@
 		"typescript/switch-exhaustiveness-check": "error",
 		"typescript/no-unnecessary-condition": "error"
 	},
-	"ignorePatterns": [".svelte-kit/", "build/", "drizzle/", "static/", "test-results/", "playwright-report/"]
+	"ignorePatterns": [
+		".svelte-kit/",
+		"build/",
+		"drizzle/",
+		"static/",
+		"test-results/",
+		"playwright-report/"
+	]
 }
