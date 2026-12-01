@@ -71,7 +71,7 @@ Copy each template from [templates/](templates/) unless the app already has the 
 | `knip.ts` | `knip.ts` | Dead code: unused files, exports and dependencies. Drop the three `src/lib/server/db/` and `drizzle.config.ts` entries when the app has no database. |
 | `lefthook.yml`, `lefthook/pre-push/block-push-to-main.sh` | `lefthook.yml`, `.lefthook/pre-push/` | Run `git init` first if there is no repo. Also refuses new markdown outside `docs/`, `.scratch/`, `.claude/` and a short list of root files. |
 | `claude/hooks/block-dangerous-git.sh` | `.claude/hooks/`, executable | Needs `jq`. Refuses force pushes, pushes to `main`, and commands that destroy work. |
-| `claude/settings.json` | `.claude/settings.json` in the app | Merge the hook entry into the app's file. Never touch the user's own `~/.claude` settings. |
+| `claude/settings.json` | `.claude/settings.json` in the app | Merge the hook entry and the permission into the app's file. Never touch the user's own `~/.claude` settings. |
 | `github/workflows/ci.yml` | `.github/workflows/ci.yml` | Add jobs for each gate the app gains later (integration tests, e2e). |
 
 Then:
@@ -93,7 +93,7 @@ Then:
 - **Guardrails.** Call the Skill tool with "lint-guardrails" and follow its Oxlint path to add the starter Svelte bans.
 - **Agent notes.** Append [templates/claude-md-lines.md](templates/claude-md-lines.md) to the app's `CLAUDE.md` (or `AGENTS.md`, whichever the app uses), creating it if needed.
 - **Browser support.** Those notes carry a `**Browser Support:**` line, the policy Chrome's Modern Web Guidance reads to decide when a newer feature needs a fallback. The default is "Baseline widely available", which matches Vite's default build target. Ask whether the app's users need anything older (locked-down corporate browsers, an embedded webview), and write their answer into the line.
-- **Modern Web Guidance.** If the user hasn't installed it, suggest Chrome's skill plugin, which steers agents to built-in platform features (`<dialog>`, popovers, anchor positioning) instead of hand-rolled code and extra libraries: `claude plugin install modern-web-guidance@claude-plugins-official`. Its searches run `npx -y modern-web-guidance@latest`, so they fetch the newest release on every call: the one place the stack doesn't use settled versions. In an existing app, offer its `legacy-scan` audit once setup is done.
+- **Modern Web Guidance.** Chrome's guides steer code to built-in platform features (`<dialog>`, popovers, anchor positioning) instead of hand-rolled code and extra libraries. The stack consults them at review only: `/code-review` runs their CLI on frontend diffs, and the settings template allows exactly `npx -y modern-web-guidance@latest *`, so it runs without a prompt. Don't suggest Chrome's plugin, whose skill fires on every frontend task while the code is being written. The CLI fetches its newest release on every call: the one place the stack doesn't use settled versions.
 
 Run `bunx prettier --write .`, then `bun run check:all`. When a gate fails on a file `sv` generated, fix the file; never loosen a rule to get green. Examples: `vitest-browser-svelte` 3 made `render` async, and the type-aware pass flags `sv`'s example test until it is awaited; Knip flags `sv`'s empty `src/lib/index.ts`, so delete it and the bare `"#lib"` entry in `package.json`'s `imports` (keep `"#lib/*"`). If a rule looks wrong for this app, ask the user.
 
