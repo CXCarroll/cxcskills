@@ -1,6 +1,6 @@
 # Brief format
 
-A brief is pasted into Claude Design on its own, so it carries the context it needs and names the design-system board it builds on.
+A brief goes into Claude Design on its own (the design-system brief through `/design`, each view brief as a follow-up message to the same design), so it carries the context it needs and names the design-system board it builds on. Each ends with a **Done when** list that the board must pass before the next brief goes in.
 
 ## The design-system brief
 
@@ -18,6 +18,13 @@ Draw the design system as boards:
 3. **App shell:** <the layout at each size, with the navigation items>.
 
 Give every value a token name (`--<prefix>-<role>`), so the build uses tokens instead of raw values.
+
+**Done when:**
+
+- Every colour, type role, spacing step, radius, shadow and motion value has a token name.
+- Text and controls meet <WCAG AA, or the level the user set> on every surface they sit on.
+- Every shared component is drawn in every variant and state.
+- The app shell is drawn at <each size>.
 ```
 
 ## A view brief
@@ -41,4 +48,13 @@ Build on the <Product> design system board: its tokens and components. When this
 
 **Actions:** <the primary action>, then <the others>.
 **Leave out:** <out-of-scope items close to this view>.
+
+**Done when:**
+
+- Every frame above is drawn at every size.
+- Every value comes from the design-system board.
+- Labels use these terms: <the glossary terms this view shows>.
+- Nothing from **Leave out** appears.
+- The primary action is the most prominent control.
+- Any control, state or field this brief doesn't name carries a note beside the board saying why.
 ```

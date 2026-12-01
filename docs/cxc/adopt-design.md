@@ -8,11 +8,11 @@ You invoke this by typing `/adopt-design`, and the agent won't reach for it on i
 
 ## Prerequisites
 
-The canvas link or a folder of exported boards. The `views.md` from [to-views](./to-views.md) lets it map boards to screens without asking you.
+The link to the design you drew with `/design`, or a folder of exported boards. The `views.md` from [to-views](./to-views.md) lets it map boards to screens without asking you.
 
 ## The divergences table
 
-Boards always show a few things the spec rules out: a search box the first version doesn't have, a toggle for a feature that was cut. The skill finds each one, proposes the default (build the spec's behaviour, keep the board's look), and records what you decide in the README's divergences table, so no later ticket builds the board's version by mistake.
+Boards always show a few things the spec rules out: a search box the first version doesn't have, a toggle for a feature that was cut. The skill finds each one, starting from the notes the briefs ask you to leave beside a board when it adds something on purpose, then proposes the default (build the spec's behaviour, keep the board's look), and records what you decide in the README's divergences table, so no later ticket builds the board's version by mistake.
 
 ## Common questions
 
@@ -27,4 +27,4 @@ The agents building the app read the repo, and a snapshot pins the look a ticket
 
 ## Where it fits
 
-A chain step after [to-views](./to-views.md) and the Claude Design boards, before [to-tickets](https://aihero.dev/skills-to-tickets). Rerun it to sync after any change to the canvas. [ask-matt](https://aihero.dev/skills-ask-matt) maps the rest.
+A chain step after [to-views](./to-views.md) and the boards you draw with `/design`, before [to-tickets](https://aihero.dev/skills-to-tickets). Rerun it to sync after any change to the canvas. [ask-matt](https://aihero.dev/skills-ask-matt) maps the rest.

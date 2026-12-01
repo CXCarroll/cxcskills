@@ -102,7 +102,7 @@ A user-invoked skill can call model-invoked ones, never another user-invoked one
    |  /prototype    when a question needs running code to answer
 /to-spec            turn the conversation into a spec
 /to-views           new screens: list the views, write a Claude Design brief for each
-   |                (in Claude Design: draw and tweak the boards)
+   |                (/design: draw the boards until each passes its brief's list)
 /adopt-design       the boards become the source of truth for how the app looks
 /to-tickets         split the spec into tracer-bullet tickets
 /implement          per ticket: tdd at agreed seams, then code-review
@@ -152,7 +152,8 @@ A new app starts with its stack, and designed screens add a detour between the s
 /to-spec
 /clear
 /to-views
-   (paste the briefs into Claude Design, then tweak the boards)
+/design <contents of docs/design/briefs/00-design-system.md>
+   (approve the system board, then add each view brief to the same design)
 /adopt-design https://claude.ai/artifact/<your canvas>
 /to-tickets
 ```

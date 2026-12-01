@@ -14,7 +14,7 @@ One rule settles every disagreement: **the spec wins on behaviour, the boards wi
 
 ### 1. Find the boards
 
-The user passes a canvas link (a claude.ai artifact URL), a folder of exported boards, or both.
+The user passes a canvas link (the claude.ai artifact URL of the design `/design` made), a folder of exported boards, or both.
 
 - With a link, read the boards through the harness's artifact tool if it can open that URL. Otherwise ask the user to export the boards and give you the folder.
 - Note the source for the README: the link, the canvas version if one is shown, and today's date.
@@ -38,7 +38,7 @@ Every value has exactly one copy. If the export includes a token file (`tokens.j
 
 ### 4. Reconcile with the spec
 
-Compare each board with its view in `views.md` and the user stories behind it:
+Compare each board with its view in `views.md` and the user stories behind it. Start from the notes beside the boards: the briefs ask for one wherever a board adds a control, state or field on purpose, with the reason.
 
 - **Drawn but ruled out:** a control or feature the spec excludes.
 - **Missing:** a state, action or field the view lists that no board shows.

@@ -54,10 +54,18 @@ Write to `docs/design/`, or wherever the repo already keeps design docs:
 - `briefs/00-design-system.md`: the design-system brief.
 - `briefs/NN-<view-slug>.md`: one brief per view, numbered in the approved order.
 
-Each brief follows [BRIEF-FORMAT.md](BRIEF-FORMAT.md) and stands alone, because it gets pasted into Claude Design by itself. Content is concrete: realistic sample data in the glossary's terms (believable names, addresses, amounts and dates) rather than placeholder text, and one frame per state the view lists.
+Each brief follows [BRIEF-FORMAT.md](BRIEF-FORMAT.md) and stands alone, because Claude Design reads it on its own. Content is concrete: realistic sample data in the glossary's terms (believable names, addresses, amounts and dates) rather than placeholder text, and one frame per state the view lists.
 
 ### 6. Hand off
 
-Tell the user the order to work in: start a Claude Design canvas with `00-design-system.md`, then add each view brief, in number order, to the same canvas so every screen draws on one system. Tweak the boards until they are right, then run `/adopt-design` with the canvas link or the exported boards.
+The user draws the boards with Claude Code's built-in `/design` command, which makes a Claude Design canvas from a brief. Only the user can run it, so give them this order, all on one design:
+
+1. **System first.** Run `/design` with the contents of `briefs/00-design-system.md`. Settle the foundations and components until the board passes the brief's **Done when** list, and approve it before drawing any screen: screens drawn on an unsettled system each pick their own values.
+2. **Core loop next.** Add the first two or three view briefs as follow-up messages to the same design. A second `/design` starts a separate design that shares nothing. When a screen needs something the system lacks, add it to the system board and check that board's list again.
+3. **The rest, in number order**, on the same design.
+
+A board is done when it passes the **Done when** list at the end of its brief. Stop when every board passes: finer polish belongs on the running app, with `/ui-hill-climb`. Then run `/adopt-design` with the design's link.
+
+Without `/design` (another harness, or no Claude Design access), paste the briefs into the design tool in the same order; the lists still apply.
 
 Report: how many views, which gaps changed the spec, and the files written.
