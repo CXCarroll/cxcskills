@@ -46,7 +46,20 @@ Iterate until the user approves the list.
 
 The design-system brief needs a direction the spec rarely gives. If the spec, the domain docs and any existing design system are silent, ask the user in one message: how it should feel (three to five words), products whose look they like, where it gets used (a phone in the field, a desk, both), and any hard constraints (brand colours, dark mode, an accessibility level). WCAG AA is the floor unless they set a higher one.
 
-### 5. Write the files
+### 5. Find references
+
+When the Mobbin MCP is connected (its `search_screens`, `search_flows` and `search_sections` tools are available), find real-app references for each brief. Without it, skip this step and say so in the report: the briefs name only the products the user gave in step 4. Don't install it or ask the user to.
+
+Search in a subagent started with a fresh context window, because the results can carry screen images that would crowd out the spec. Give it the approved views and the look from step 4, and have it return text only:
+
+- **For the design-system brief:** two or three screens that show the feel, from the products the user named where Mobbin has them.
+- **For each view:** two or three screens or flows that do the view's job, on the platform its sizes imply: `search_flows` for a multi-step flow (onboarding, checkout), `search_screens` for a single screen, `search_sections` for a marketing page.
+
+Each reference is one line: the product, the screen, its Mobbin link, and the pattern to take from it, in words ("totals pinned above the list", "one question per step, with a progress bar"). Claude Design can't open a Mobbin link, so the words carry the reference and the link is for the user. A reference shows what a product shipped, not that it works, so it never overrides the spec, the glossary or the accessibility level.
+
+Show the user the references per brief and drop any they reject.
+
+### 6. Write the files
 
 Write to `docs/design/`, or wherever the repo already keeps design docs:
 
@@ -56,7 +69,7 @@ Write to `docs/design/`, or wherever the repo already keeps design docs:
 
 Each brief follows [BRIEF-FORMAT.md](BRIEF-FORMAT.md) and stands alone, because Claude Design reads it on its own. Content is concrete: realistic sample data in the glossary's terms (believable names, addresses, amounts and dates) rather than placeholder text, and one frame per state the view lists.
 
-### 6. Hand off
+### 7. Hand off
 
 The user draws the boards with Claude Code's built-in `/design` command, which makes a Claude Design canvas from a brief. Only the user can run it, so give them this order, all on one design:
 
@@ -68,4 +81,4 @@ A board is done when it passes the **Done when** list at the end of its brief. S
 
 Without `/design` (another harness, or no Claude Design access), paste the briefs into the design tool in the same order; the lists still apply.
 
-Report: how many views, which gaps changed the spec, and the files written.
+Report: how many views, which gaps changed the spec, whether Mobbin was searched, and the files written.

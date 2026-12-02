@@ -14,7 +14,7 @@ You invoke this by typing `/ui-hill-climb`, and the agent won't reach for it on 
 
 ## Prerequisites
 
-Judges set up in your `## Model delegates` settings (see [model-delegates](./model-delegates.md)), screenshots of two or three reference apps in `docs/design/references/`, and a browser test tool in the repo for the screenshot script.
+Judges set up in your `## Model delegates` settings (see [model-delegates](./model-delegates.md)), screenshots of two or three reference apps in `docs/design/references/` (or Mobbin's MCP connected, to pick them from Mobbin, starting with the references `to-views` put in the briefs), and a browser test tool in the repo for the screenshot script.
 
 ## The gate
 
@@ -24,6 +24,9 @@ Judges join one at a time. The fastest, cheapest judge scores alone until it rea
 
 **How much does a climb cost?**
 A lot of agent time. The run this skill is modelled on took about 18 hours of agent time and 30-plus review rounds across several climbs. The round budget (default 10) is the brake, and gating the judges keeps the expensive ones out until the end.
+
+**Can references come from Mobbin?**
+Yes, when its MCP is connected. You approve the apps and screens, and the screenshots stay outside the repo, since they belong to the apps they show. `docs/design/references.md` lists them so the next climb uses the same set.
 
 ## It's working if
 

@@ -20,13 +20,19 @@ Scores are noisy: the same screenshot can get different scores from the same mod
 Call the Skill tool with "model-delegates" for the routes, the settings, and the delegate script. Then settle these with the user, asking in one message for anything they haven't given:
 
 - **Screens:** which views and states to capture. Take them from `docs/design/views.md` if it exists. Capture each one at phone (390 wide) and desktop (1440 wide) sizes, and in light and dark if the app has both.
-- **References:** screenshots of two or three apps whose look this app should beat, the same kinds of screens, in `docs/design/references/`. Without references, scores inflate. If the user has none, say so and continue only if they accept that.
+- **References:** screenshots of two or three apps whose look this app should beat, the same kinds of screens, in `docs/design/references/`. Without references, scores inflate. If the user has none, offer to pick them from Mobbin (below) when its MCP is connected; otherwise say so and continue only if they accept that.
 - **Target and budget:** a score in every category (default 9 out of 10) and a number of rounds (default 10). Budget end is not success.
 - **Judges, in gate order:** the settings' `UI judges` line, or else the `Council` line, with the fastest and cheapest judge first. The order exists to save usage: only the first judge scores until it reaches the target, then the next one joins, and so on.
 - **Taste:** anything the user already knows they want ("keep it colourful", "denser tables"). The user can steer between rounds too.
 - **The design system:** if the repo has a design README from `adopt-design`, its rule is that the look changes on the canvas first. Ask whether this climb may change the look in code. If it may, list every change to tokens and components for the user to carry back to the canvas, and note the sync in the design README.
 
 Work on a new branch, stacked on the current UI branch or PR if one exists, so earlier rounds stay mergeable.
+
+### References from Mobbin
+
+When the Mobbin MCP is connected (its `search_screens` and `search_flows` tools are available), it can supply the references. Start from the **References** lines in `docs/design/briefs/` if `to-views` wrote any; otherwise search in a subagent started with a fresh context window, so the screen images stay out of this conversation, for the same kinds of screens on the same platform as the captured ones. Show the user the apps and screens, and use the ones they approve.
+
+The screens belong to the apps they show, so keep them out of the repo: save them as `${TMPDIR:-/tmp}/ui-hill-climb/references/ref-<app>-<screen>.png` (download each one when a result gives an image link, and ask the user to save it from Mobbin when it doesn't), and list each one (app, screen, Mobbin link) in `docs/design/references.md` so a later climb fetches the same set.
 
 ## 2. Make capture repeatable
 

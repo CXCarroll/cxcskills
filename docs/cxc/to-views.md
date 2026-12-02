@@ -14,11 +14,15 @@ You invoke this by typing `/to-views`, and the agent won't reach for it on its o
 
 ## Prerequisites
 
-A spec from [to-spec](https://aihero.dev/skills-to-spec) and, ideally, the glossary that [grill-with-docs](https://aihero.dev/skills-grill-with-docs) builds. It writes `views.md` and a `briefs/` folder under `docs/design/`.
+A spec from [to-spec](https://aihero.dev/skills-to-spec) and, ideally, the glossary that [grill-with-docs](https://aihero.dev/skills-grill-with-docs) builds. It writes `views.md` and a `briefs/` folder under `docs/design/`. Optional: the [Mobbin](https://mobbin.com/mcp) plugin, connected and signed in (it needs a paid Mobbin plan), for references from real apps.
 
 ## Coverage, both ways
 
 Every user story maps to at least one view, and every view maps back to at least one story. A story with no screen is a hole in the plan; a screen with no story is scope nobody asked for. The skill reports both, along with states the spec never defined (what an empty list says, what someone without permission sees), and asks you to settle them in the spec. Then it quizzes you on the view list before writing a single brief.
+
+## References from real apps
+
+With Mobbin's MCP connected, the skill searches Mobbin for two or three screens or flows that do each view's job, plus a few that show the feel for the design system, and shows them to you before writing the briefs. Each brief then lists its references: the product, the screen, the Mobbin link, and the pattern to take from it in words, since Claude Design can't open the link. Every board's **Done when** list adds that nothing copies a reference's branding, text or artwork. Without Mobbin, the briefs name only the products you gave as the look you like.
 
 ## Drawing the boards
 
@@ -37,6 +41,9 @@ Each `/design` starts a new, separate design. Screens drawn apart share no syste
 
 **When do I stop tweaking?**
 When every board passes its brief's list. Pixel-level polish on a board doesn't carry into the code, and the build gets its own judged rounds later.
+
+**Does Mobbin slow down the rest of my sessions?**
+Barely. Once you have a few MCP servers, Claude Code loads their tools by name only until one is needed, and the searching runs in a subagent so the screen images never reach the main conversation. Its skill can still fire while you build, though, so switch Mobbin off in `/mcp` for sessions that aren't designing.
 
 ## It's working if
 

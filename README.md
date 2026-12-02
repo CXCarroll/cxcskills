@@ -64,6 +64,8 @@ For a new SvelteKit app, run `/setup-stack` first (`/cxcskills:setup-stack` with
 
 Chrome's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) keeps code on built-in browser features instead of hand-rolled code and extra libraries. cxcskills consults it at review only: `/code-review` runs its CLI on `.svelte`, `.css` and `.html` changes, following the browser support policy `/setup-stack` writes. You don't need Chrome's plugin, whose skill fires on every frontend task while code is being written.
 
+The [Mobbin](https://mobbin.com/mcp) plugin is optional and lives on your Claude account, not in a project (it needs a paid Mobbin plan). When it is connected, `/to-views` puts two or three real-app references in each design brief and `/ui-hill-climb` can pick its reference apps from it. Switch it off in `/mcp` for sessions that only build.
+
 Then run `/setup-matt-pocock-skills` once in each repo (`/cxcskills:setup-matt-pocock-skills` with the plugin). It records your issue tracker (GitHub Issues, local markdown files, or another), your triage labels, and where the domain docs live.
 
 ### Settings for sol-loop and council

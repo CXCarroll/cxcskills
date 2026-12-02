@@ -1,6 +1,6 @@
 # Brief format
 
-A brief goes into Claude Design on its own (the design-system brief through `/design`, each view brief as a follow-up message to the same design), so it carries the context it needs and names the design-system board it builds on. Each ends with a **Done when** list that the board must pass before the next brief goes in.
+A brief goes into Claude Design on its own (the design-system brief through `/design`, each view brief as a follow-up message to the same design), so it carries the context it needs and names the design-system board it builds on. Each ends with a **Done when** list that the board must pass before the next brief goes in. Leave out the **References** block, and its line in **Done when**, when the user named no products and step 5 found nothing.
 
 ## The design-system brief
 
@@ -9,7 +9,11 @@ A brief goes into Claude Design on its own (the design-system brief through `/de
 
 <Product> is <one sentence from the spec's problem statement>. It is used by <actors>, mostly on <a phone, a desktop, both>, <where and when>.
 
-**Feel:** <three to five words>. **References:** <products the user named>. **Constraints:** <brand colours, dark mode, WCAG AA, touch targets of at least 44 px>.
+**Feel:** <three to five words>. **Constraints:** <brand colours, dark mode, WCAG AA, touch targets of at least 44 px>.
+
+**References** (take the pattern, never the branding, text or artwork): <products the user named>, and:
+
+- <Product>, <screen> (<Mobbin link>): <what it shows of the feel>
 
 Draw the design system as boards:
 
@@ -25,6 +29,7 @@ Give every value a token name (`--<prefix>-<role>`), so the build uses tokens in
 - Text and controls meet <WCAG AA, or the level the user set> on every surface they sit on.
 - Every shared component is drawn in every variant and state.
 - The app shell is drawn at <each size>.
+- Nothing copies a reference's branding, text or artwork.
 ```
 
 ## A view brief
@@ -49,6 +54,10 @@ Build on the <Product> design system board: its tokens and components. When this
 **Actions:** <the primary action>, then <the others>.
 **Leave out:** <out-of-scope items close to this view>.
 
+**References** (take the pattern, never the branding, text or artwork):
+
+- <Product>, <screen or flow> (<Mobbin link>): <the pattern to take>
+
 **Done when:**
 
 - Every frame above is drawn at every size.
@@ -57,4 +66,5 @@ Build on the <Product> design system board: its tokens and components. When this
 - Nothing from **Leave out** appears.
 - The primary action is the most prominent control.
 - Any control, state or field this brief doesn't name carries a note beside the board saying why.
+- Nothing copies a reference's branding, text or artwork.
 ```
