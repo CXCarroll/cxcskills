@@ -20,6 +20,8 @@ Work from the spec on disk, not from the conversation. Run in a fresh context (a
 
 **Done when:** you can name every actor in the spec and the user stories each one appears in.
 
+If the spec has no numbered user stories, it was not written by `/to-spec`, and the coverage check in step 3 has nothing to check against. Stop here: tell the user the spec needs `/to-spec`'s user stories, and that `/to-spec` can rewrite this spec into its template, best in the conversation that produced it. Don't stand spec sections in for stories or write stories yourself; run again once the spec has them.
+
 ### 2. Draft the views
 
 Walk the user stories in order. Every place an actor sees something or does something lands in a view. Merge stories that share a screen; split a screen when two actors need different things from it.

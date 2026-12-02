@@ -42,6 +42,9 @@ Each `/design` starts a new, separate design. Screens drawn apart share no syste
 **When do I stop tweaking?**
 When every board passes its brief's list. Pixel-level polish on a board doesn't carry into the code, and the build gets its own judged rounds later.
 
+**It stopped and said the spec has no user stories.**
+The spec didn't come from [to-spec](https://aihero.dev/skills-to-spec), usually because an agent wrote it by hand at the end of a grilling session. The coverage check runs on user stories, so the skill won't guess at views without them. Run `/to-spec` to rewrite the spec into its template, best in the conversation the spec came from, then run this skill again after `/clear`.
+
 **Does Mobbin slow down the rest of my sessions?**
 Barely. Once you have a few MCP servers, Claude Code loads their tools by name only until one is needed, and the searching runs in a subagent so the screen images never reach the main conversation. Its skill can still fire while you build, though, so switch Mobbin off in `/mcp` for sessions that aren't designing.
 
